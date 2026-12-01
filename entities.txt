@@ -86,6 +86,8 @@
 <!ENTITY curr_batzen '<g ref="#curr_batzen">&#xF2F7;</g>'>
 <!ENTITY curr_floren '<g ref="#curr_floren">&#xF2E8;</g>'>
 <!ENTITY curr_lb '<g ref="#curr_lb">&#xF2EA;</g>'>
+<!-- Units of measure -->
+<!ENTITY mes_lb '<g ref="#mes_lb">&#xF2EA;</g>'>
 <!-- Astronomical signs -->
 <!ENTITY SUN '<g ref="#SUN">&#x2609;</g>'>
 <!ENTITY leftmoon  '<g ref="#leftmoon">&#x263D;</g>'>
