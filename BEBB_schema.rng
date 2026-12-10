@@ -5,7 +5,7 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-11-19T20:01:33Z. .
+Schema generated from ODD source 2026-12-09T23:49:25Z. .
 TEI Edition: P5 Version 4.11.0. Last updated on 18th February 2026, revision 358d2e48e
 TEI Edition Location: https://www.tei-c.org/Vault/P5/4.11.0/
   
@@ -1952,6 +1952,7 @@ Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inche
    </define>
    <define name="tei_model.milestoneLike">
       <choice>
+         <ref name="tei_milestone"/>
          <ref name="tei_pb"/>
          <ref name="tei_lb"/>
          <ref name="tei_fw"/>
@@ -1960,6 +1961,7 @@ Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inche
    </define>
    <define name="tei_model.milestoneLike_alternation">
       <choice>
+         <ref name="tei_milestone"/>
          <ref name="tei_pb"/>
          <ref name="tei_lb"/>
          <ref name="tei_fw"/>
@@ -1967,12 +1969,16 @@ Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inche
       </choice>
    </define>
    <define name="tei_model.milestoneLike_sequence">
+      <ref name="tei_milestone"/>
       <ref name="tei_pb"/>
       <ref name="tei_lb"/>
       <ref name="tei_fw"/>
       <ref name="tei_anchor"/>
    </define>
    <define name="tei_model.milestoneLike_sequenceOptional">
+      <optional>
+         <ref name="tei_milestone"/>
+      </optional>
       <optional>
          <ref name="tei_pb"/>
       </optional>
@@ -1988,6 +1994,9 @@ Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inche
    </define>
    <define name="tei_model.milestoneLike_sequenceOptionalRepeatable">
       <zeroOrMore>
+         <ref name="tei_milestone"/>
+      </zeroOrMore>
+      <zeroOrMore>
          <ref name="tei_pb"/>
       </zeroOrMore>
       <zeroOrMore>
@@ -2001,6 +2010,9 @@ Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inche
       </zeroOrMore>
    </define>
    <define name="tei_model.milestoneLike_sequenceRepeatable">
+      <oneOrMore>
+         <ref name="tei_milestone"/>
+      </oneOrMore>
       <oneOrMore>
          <ref name="tei_pb"/>
       </oneOrMore>
@@ -4334,6 +4346,28 @@ Sample values include: 1] author; 2] addressee; 3] unknown</a:documentation>
                <data type="string"/>
             </attribute>
          </optional>
+         <empty/>
+      </element>
+   </define>
+   <define name="tei_milestone">
+      <element name="milestone">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(milestone) marks a boundary point separating any kind of section of a text, typically but not necessarily indicating a point at which some part of a standard reference system changes, where the change is not represented by a structural element. [3.11.3. Milestone
+Elements]</a:documentation>
+         <empty/>
+         <attribute name="rend">
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(rendition) indicates how the element in question was rendered or presented in the source text.</a:documentation>
+            <choice>
+               <value>rule</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">A freestanding horizontal rule marking a section boundary in the source.</a:documentation>
+            </choice>
+         </attribute>
+         <attribute name="unit">
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">provides a conventional name for the kind of section changing at this milestone.</a:documentation>
+            <choice>
+               <value>section</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Boundary between sections of the text.</a:documentation>
+            </choice>
+         </attribute>
          <empty/>
       </element>
    </define>

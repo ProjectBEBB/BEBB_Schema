@@ -68,7 +68,54 @@
                                         hand has actually been identified.</p>
                         </div>
                         <schemaSpec ident="BEBB_schema" docLang="en" prefix="tei_" start="TEI" xml:lang="en" targetLang="en">
-                                <moduleRef key="core" except="binaryObject cb citedRange distinct divGen ellipsis email emph gb gloss headItem headLabel index measureGrp media meeting milestone noteGrp num postBox postCode rb rt ruby soCalled sp speaker stage street teiCorpus textLang time unit"/>
+                                <moduleRef key="core" except="binaryObject cb citedRange distinct divGen ellipsis email emph gb gloss headItem headLabel index measureGrp media meeting noteGrp num postBox postCode rb rt ruby soCalled sp speaker stage street teiCorpus textLang time unit"/>
+                                <elementSpec ident="milestone" module="core" mode="change">
+                                        <classes mode="change">
+                                                <memberOf key="att.breaking" mode="delete"/>
+                                                <memberOf key="att.cmc" mode="delete"/>
+                                                <memberOf key="att.edition" mode="delete"/>
+                                                <memberOf key="att.spanning" mode="delete"/>
+                                                <memberOf key="att.typed" mode="delete"/>
+                                        </classes>
+                                        <attList>
+                                                <attDef ident="ana" mode="delete"/>
+                                                <attDef ident="cert" mode="delete"/>
+                                                <attDef ident="change" mode="delete"/>
+                                                <attDef ident="copyOf" mode="delete"/>
+                                                <attDef ident="corresp" mode="delete"/>
+                                                <attDef ident="exclude" mode="delete"/>
+                                                <attDef ident="facs" mode="delete"/>
+                                                <attDef ident="n" mode="delete"/>
+                                                <attDef ident="next" mode="delete"/>
+                                                <attDef ident="prev" mode="delete"/>
+                                                <attDef ident="rend" mode="change" usage="req">
+                                                        <datatype><dataRef key="teidata.enumerated"/></datatype>
+                                                        <valList type="closed" mode="replace">
+                                                                <valItem ident="rule">
+                                                                        <desc xml:lang="en">A freestanding horizontal rule marking a section boundary in the source.</desc>
+                                                                </valItem>
+                                                        </valList>
+                                                </attDef>
+                                                <attDef ident="rendition" mode="delete"/>
+                                                <attDef ident="resp" mode="delete"/>
+                                                <attDef ident="sameAs" mode="delete"/>
+                                                <attDef ident="select" mode="delete"/>
+                                                <attDef ident="source" mode="delete"/>
+                                                <attDef ident="style" mode="delete"/>
+                                                <attDef ident="synch" mode="delete"/>
+                                                <attDef ident="unit" mode="change" usage="req">
+                                                        <valList type="closed" mode="replace">
+                                                                <valItem ident="section">
+                                                                        <desc xml:lang="en">Boundary between sections of the text.</desc>
+                                                                </valItem>
+                                                        </valList>
+                                                </attDef>
+                                                <attDef ident="xml:base" mode="delete"/>
+                                                <attDef ident="xml:id" mode="delete"/>
+                                                <attDef ident="xml:lang" mode="delete"/>
+                                                <attDef ident="xml:space" mode="delete"/>
+                                        </attList>
+                                </elementSpec>
                                 <elementSpec ident="measure" module="core" mode="change">
                                         <attList>
                                                 <attDef ident="ana" mode="delete"/>

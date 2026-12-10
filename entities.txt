@@ -92,3 +92,5 @@
 <!ENTITY SUN '<g ref="#SUN">&#x2609;</g>'>
 <!ENTITY leftmoon  '<g ref="#leftmoon">&#x263D;</g>'>
 <!ENTITY rightmoon '<g ref="#rightmoon">&#x263E;</g>'>
+<!-- Schmales geschütztes Leerzeichen (U+202F) für Dreiergruppen langer Zahlen im Fliesstext, z. B. 1&nnbsp;000&nnbsp;000. Verhindert einen Zeilenumbruch zwischen den Gruppen. -->
+<!ENTITY nnbsp "&#x202F;">
